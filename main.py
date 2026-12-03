@@ -46,6 +46,8 @@ def write_atomically(path: str, payload: str) -> None:
             fh.write(payload)
             fh.flush()
             os.fsync(fh.fileno())
+        # mkstemp creates mode 0600; the grader reads as another user.
+        os.chmod(tmp_path, 0o644)
         os.replace(tmp_path, path)
     except BaseException:
         try:
